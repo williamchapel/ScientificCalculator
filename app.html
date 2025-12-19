@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EV Battery Consumption Calculator - Calculate battery efficiency based on temperature">
+    <title>EV Battery Consumption Calculator</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">
+                <span class="icon">🔋</span>
+                EV Battery Calculator
+            </h1>
+            <button class="btn-icon" id="toggleTheme" title="Toggle theme">
+                <span>🌙</span>
+            </button>
+        </header>
+
+        <main class="app-main">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="zipCode" class="input-label">Zip Code</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="zipCode" 
+                            class="text-input" 
+                            placeholder="Enter zip code (e.g., 10001)"
+                            autocomplete="off"
+                            maxlength="10"
+                        >
+                        <button class="btn-primary" id="calculateBtn">
+                            <span class="btn-text">Calculate</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="batteryCapacity" class="input-label">Battery Capacity (kWh)</label>
+                    <input 
+                        type="number" 
+                        id="batteryCapacity" 
+                        class="text-input" 
+                        placeholder="e.g., 75"
+                        value="75"
+                        min="1"
+                        step="0.1"
+                    >
+                </div>
+            </div>
+
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <p class="error-message" id="errorMessage"></p>
+            </div>
+
+            <div id="resultsSection" class="results-section hidden">
+                <div class="weather-card">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="locationName">-</h2>
+                            <p class="location-details" id="locationDetails">-</p>
+                        </div>
+                        <div class="temperature-display">
+                            <span class="temp-value" id="temperature">-</span>
+                            <span class="temp-unit">°F</span>
+                        </div>
+                    </div>
+                    <div class="weather-description" id="weatherDescription">-</div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">⚡</div>
+                        <div class="result-content">
+                            <div class="result-label">Efficiency</div>
+                            <div class="result-value" id="efficiency">-</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">🔋</div>
+                        <div class="result-content">
+                            <div class="result-label">Effective Capacity</div>
+                            <div class="result-value" id="effectiveCapacity">-</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">📉</div>
+                        <div class="result-content">
+                            <div class="result-label">Range Loss</div>
+                            <div class="result-value" id="rangeLoss">-</div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">🌡️</div>
+                        <div class="result-content">
+                            <div class="result-label">Temperature Impact</div>
+                            <div class="result-value" id="tempImpact">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="info-title">Temperature Impact on EV Batteries</h3>
+                    <div class="info-content" id="infoContent"></div>
+                </div>
+            </div>
+
+            <div id="welcomeState" class="welcome-state">
+                <div class="welcome-icon">🚗</div>
+                <h2>EV Battery Consumption Calculator</h2>
+                <p>Enter a zip code to calculate how temperature affects your EV battery efficiency and range.</p>
+                <div class="welcome-features">
+                    <div class="feature-item">🌡️ Temperature-based calculations</div>
+                    <div class="feature-item">⚡ Real-time efficiency estimates</div>
+                    <div class="feature-item">📊 Range impact analysis</div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Note: Calculations are estimates based on temperature. Actual results may vary based on driving conditions, battery age, and vehicle model.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
